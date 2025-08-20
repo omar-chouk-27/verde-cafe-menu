@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verde Café - Menu</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Lora:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="menu-container">
+    <!-- Menu Navigation Tabs -->
+    <div class="menu-tabs" id="menu-tabs">
+      <button class="tab-btn active" data-category="all">All Menu</button>
+      <!-- Dynamic tabs will be loaded here -->
+    </div>
+
+    <!-- Menu Content -->
+    <div class="menu-content">
+      <!-- Dynamic content will be loaded here -->
+      <div class="loading-message">Loading menu...</div>
+
+
+    </div>
+
+    <!-- Admin Dashboard Button -->
+        <div class="admin-button-container">
+          <button class="admin-btn" onclick="window.open('admin/admin-login.html', '_blank')">Admin Dashboard</button>
+        </div>
+      </div>
+
+      <!-- Small Cart Widget (Bottom Left) -->
+      <div class="cart-widget" id="cart-widget" style="display: none;">
+        <div class="cart-icon">🛒</div>
+        <div class="cart-info">
+          <div class="cart-count"><span id="item-count">0</span> items</div>
+          <div class="cart-total"><span id="total-amount">0.00</span> DT</div>
+        </div>
+        <button class="view-cart-btn" onclick="showCartDetails()">View Order</button>
+      </div>
+
+      <!-- Individual Category Sections -->
+      <div class="category-section" id="cafe-chaud" style="display: none;">
+        <div class="single-category">
+          <h2 class="category-title">Hot Coffee</h2>
+          <div class="category-items">
+            <div class="menu-item" data-item="Espresso" data-price="3.8">
+              <span class="item-name">Espresso</span>
+              <span class="item-description">Café italien authentique</span>
+              <span class="price">3.8 DT</span>
+            </div>
+            <div class="menu-item" data-item="Cappuccino" data-price="5.5">
+              <span class="item-name">Cappuccino</span>
+              <span class="item-description">Espresso avec mousse de lait</span>
+              <span class="price">5.5 DT</span>
+            </div>
+            <div class="menu-item" data-item="Latte" data-price="6.0">
+              <span class="item-name">Latte</span>
+              <span class="item-description">Café au lait crémeux</span>
+              <span class="price">6.0 DT</span>
+            </div>
+            <div class="menu-item" data-item="Americano" data-price="4.2">
+              <span class="item-name">Americano</span>
+              <span class="item-description">Espresso allongé</span>
+              <span class="price">4.2 DT</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="category-section" id="cafe-glace" style="display: none;">
+        <div class="single-category">
+          <h2 class="category-title">Iced Coffee</h2>
+          <div class="category-items">
+            <div class="menu-item clickable-item" data-item="Iced Latte" data-price="6.5">
+              <span class="item-name">Iced Latte</span>
+              <span class="item-description">Latte glacé rafraîchissant</span>
+              <span class="price">6.5 DT</span>
+            </div>
+            <div class="menu-item clickable-item" data-item="Cold Brew" data-price="5.8">
+              <span class="item-name">Cold Brew</span>
+              <span class="item-description">Café infusé à froid</span>
+              <span class="price">5.8 DT</span>
+            </div>
+            <div class="menu-item clickable-item" data-item="Frappé" data-price="7.0">
+              <span class="item-name">Frappé</span>
+              <span class="item-description">Café glacé fouetté</span>
+              <span class="price">7.0 DT</span>
+            </div>
+            <div class="menu-item clickable-item" data-item="Iced Americano" data-price="4.8">
+              <span class="item-name">Iced Americano</span>
+              <span class="item-description">Americano sur glace</span>
+              <span class="price">4.8 DT</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="category-section" id="patisseries" style="display: none;">
+        <div class="single-category">
+          <h2 class="category-title">Pastries</h2>
+          <div class="category-items">
+            <div class="menu-item clickable-item" data-item="Croissant Nature" data-price="3.0">
+              <span class="item-name">Croissant Nature</span>
+              <span class="item-description">Croissant beurré traditionnel</span>
+              <span class="price">3.0 DT</span>
+            </div>
+            <div class="menu-item clickable-item" data-item="Pain Chocolat" data-price="4.0">
+              <span class="item-name">Pain Chocolat</span>
+              <span class="item-description">Viennoiserie au chocolat</span>
+              <span class="price">4.0 DT</span>
+            </div>
+            <div class="menu-item clickable-item" data-item="Muffin Myrtilles" data-price="4.5">
+              <span class="item-name">Muffin Myrtilles</span>
+              <span class="item-description">Muffin aux myrtilles fraîches</span>
+              <span class="price">4.5 DT</span>
+            </div>
+            <div class="menu-item clickable-item" data-item="Éclair Café" data-price="5.2">
+              <span class="item-name">Éclair Café</span>
+              <span class="item-description">Éclair fourré au café</span>
+              <span class="price">5.2 DT</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="category-section" id="salades" style="display: none;">
+        <div class="single-category">
+          <h2 class="category-title">Salades</h2>
+          <div class="category-items">
+            <div class="menu-item clickable-item" data-item="Salade Verde" data-price="22.0">
+              <span class="item-name">Salade Verde</span>
+              <span class="item-description">Salade verte fraîche</span>
+              <span class="price">22.0 DT</span>
+            </div>
+            <div class="menu-item clickable-item" data-item="Salade Burrata" data-price="30.0">
+              <span class="item-name">Salade Burrata</span>
+              <span class="item-description">Salade au fromage burrata</span>
+              <span class="price">30.0 DT</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="category-section" id="Something to eat" style="display: none;">
+        <div class="single-category">
+          <h2 class="category-title">Something to Eat</h2>
+          <div class="category-items">
+            <div class="menu-item clickable-item" data-item="Croissant Salée" data-price="9.0">
+              <span class="item-name">Croissant Salée</span>
+              <span class="item-description">Croissant nature, laitue, crème ricotta, bacon, mozzarella, crème balsamic</span>
+              <span class="price">9.0 DT</span>
+            </div>
+            <div class="menu-item clickable-item" data-item="Panini" data-price="9.0">
+              <span class="item-name">Panini</span>
+              <span class="item-description">Panini poulet ou panini thon servis avec une salade</span>
+              <span class="price">9.0 DT</span>
+            </div>
+            <div class="menu-item clickable-item" data-item="Toast Avocat" data-price="24.0">
+              <span class="item-name">Toast Avocat</span>
+              <span class="item-description">Deux pain toster, smashed avocado, poulet fumé ou bacon, un oeuf brouillé, sauce, salade</span>
+              <span class="price">24.0 DT</span>
+            </div>
+            <div class="menu-item clickable-item" data-item="Toast à la Truffe" data-price="26.0">
+              <span class="item-name">Toast à la Truffe</span>
+              <span class="item-description">Crème de truffe, champignons poêlés, l'ail et persil, oeuf au plat, salade</span>
+              <span class="price">26.0 DT</span>
+            </div>
+            <div class="menu-item clickable-item" data-item="Salade Verde" data-price="22.0">
+              <span class="item-name">Salade Verde</span>
+              <span class="item-description">Laitue, tomate cerise, cucumber, mozzarella, parmesan, noix, poulet fumé/bacon, sauce balsamic</span>
+              <span class="price">22.0 DT</span>
+            </div>
+            <div class="menu-item clickable-item" data-item="Salade Burrata" data-price="30.0">
+              <span class="item-name">Salade Burrata</span>
+              <span class="item-description">Burrata, Laitue, pistache, tomate allongé, pêche, crème balsamic</span>
+              <span class="price">30.0 DT</span>
+            </div>
+            <div class="menu-item clickable-item" data-item="Pain Perdu Tropica" data-price="18.0">
+              <span class="item-name">Pain Perdu Tropica</span>
+              <span class="item-description">Pain brioché moelleux, fruit confit, menthe, biscuit</span>
+              <span class="price">18.0 DT</span>
+            </div>
+            <div class="menu-item clickable-item" data-item="Pain Perdu Caramelia" data-price="17.0">
+              <span class="item-name">Pain Perdu Caramelia</span>
+              <span class="item-description">Pain brioché moelleux, caramel, glace vanille, banane rôti, noisette</span>
+              <span class="price">17.0 DT</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="category-section" id="petit-dej" style="display: none;">
+        <div class="single-category">
+          <h2 class="category-title">Breakfast</h2>
+          <div class="category-items">
+            <div class="menu-item clickable-item" data-item="Petit Déj Cactus" data-price="10.5">
+              <span class="item-name">Petit Déj Cactus</span>
+              <span class="item-description">Café Au Choix, jus, Croissant / Cookies / Brownies</span>
+              <span class="price">10.5 DT</span>
+            </div>
+            <div class="menu-item clickable-item" data-item="Petit Déj Orchidée" data-price="16.5">
+              <span class="item-name">Petit Déj Orchidée</span>
+              <span class="item-description">Café Au Choix, Detox jus, Toast oeuf bro, poulée fumée / bacon, mozzarella / gruyère, sauce, salade</span>
+              <span class="price">16.5 DT</span>
+            </div>
+            <div class="menu-item clickable-item" data-item="Brunch Verde Café (2PERS)" data-price="38.5">
+              <span class="item-name">Brunch Verde Café (2PERS)</span>
+              <span class="item-description">2 Café Au Choix, 2 Detox jus, 2 Toast oeuf bro, poulée fumée / bacon, sauce, salade, mozzarella / gruyère, 2 Croissant / Cookies / Brownies</span>
+              <span class="price">38.5 DT</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+
+
+  </div>
+
+
+
+  <!-- Checkout Modal -->
+  <div class="order-modal" id="checkout-modal" style="display: none;">
+    <div class="modal-overlay" onclick="closeCheckoutForm()"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Complete Your Order</h3>
+        <button class="modal-close" onclick="closeCheckoutForm()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="order-summary" id="order-summary">
+          <!-- Order items will be populated here -->
+        </div>
+
+        <form class="checkout-form" id="checkout-form">
+          <div class="form-group">
+            <label for="customer-name">Full Name *</label>
+            <input type="text" id="customer-name" name="customerName" required>
+          </div>
+
+          <div class="form-group">
+            <label for="table-number">Table Number *</label>
+            <input type="number" id="table-number" name="tableNumber" required placeholder="Enter your table number" min="1" max="50">
+          </div>
+
+          <div class="form-group">
+            <label for="payment-method">Payment Method *</label>
+            <select id="payment-method" name="paymentMethod" required>
+              <option value="">Select payment method</option>
+              <option value="cash">Cash</option>
+              <option value="card">Credit/Debit Card</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="special-instructions">Special Instructions</label>
+            <textarea id="special-instructions" name="specialInstructions" placeholder="Any special requests or notes..."></textarea>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-cancel" onclick="closeCheckoutForm()">Cancel</button>
+        <button type="button" class="btn-confirm" onclick="submitOrder()">Place Order</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Success Message -->
+  <div class="success-message" id="success-message" style="display: none;">
+    <h3>Order Placed Successfully!</h3>
+    <p>Thank you for your order. We'll contact you shortly to confirm delivery details.</p>
+    <p><strong>Order ID:</strong> <span id="order-id"></span></p>
+    <button class="btn-new-order" onclick="startNewOrder()">Place New Order</button>
+  </div>
+
+  <!-- Decorative botanical elements -->
+  <div class="botanical-decoration top-left"></div>
+  <div class="botanical-decoration top-right"></div>
+  <div class="botanical-decoration bottom-left"></div>
+  <div class="botanical-decoration bottom-right"></div>
+
+  <script>
+    // Global cart variable
+    let cart = [];
+    let orderCounter = 1000;
+
+    document.addEventListener('DOMContentLoaded', function() {
+      // Load categories and menu items dynamically
+      loadMenuData();
+    });
+
+    // Load categories and menu items from database
+    async function loadMenuData() {
+      try {
+        // Load categories
+        const categoriesResponse = await fetch('api/menu_fixed.php?action=get_categories');
+        const categoriesResult = await categoriesResponse.json();
+
+        // Load menu items
+        const itemsResponse = await fetch('api/menu_fixed.php?action=get_menu_items');
+        const itemsResult = await itemsResponse.json();
+
+        if (categoriesResult.success && itemsResult.success) {
+          const activeCategories = categoriesResult.data.filter(cat => cat.is_active);
+          const availableItems = itemsResult.data.filter(item => item.is_available);
+
+          // Generate tabs
+          generateCategoryTabs(activeCategories);
+
+          // Generate menu content
+          generateMenuContent(activeCategories, availableItems);
+
+          // Initialize tab functionality
+          initializeTabFunctionality();
+
+          // Initialize menu item click handlers
+          initializeMenuItemHandlers();
+        } else {
+          console.error('Failed to load menu data:', categoriesResult, itemsResult);
+          document.querySelector('.menu-content').innerHTML = '<div class="error-message">Failed to load menu data. Please refresh the page.</div>';
+        }
+      } catch (error) {
+        console.error('Error loading menu data:', error);
+        document.querySelector('.menu-content').innerHTML = '<div class="error-message">Error loading menu. Please refresh the page.</div>';
+      }
+    }
+
+    // Generate category tabs
+    function generateCategoryTabs(categories) {
+      const tabsContainer = document.getElementById('menu-tabs');
+
+      // Keep the "All Menu" tab and add dynamic tabs
+      let tabsHtml = '<button class="tab-btn active" data-category="all">All Menu</button>';
+
+      categories.forEach(category => {
+        tabsHtml += `<button class="tab-btn" data-category="category-${category.id}">${category.name}</button>`;
+      });
+
+      tabsContainer.innerHTML = tabsHtml;
+    }
+
+    // Generate menu content sections
+    function generateMenuContent(categories, items) {
+      const menuContent = document.querySelector('.menu-content');
+
+      // Generate "All Categories" section
+      let contentHtml = '<div id="all" class="category-section" style="display: block;">';
+      contentHtml += '<div class="cards-container">';
+
+      categories.forEach(category => {
+        const categoryItems = items.filter(item => parseInt(item.category_id) === parseInt(category.id));
+        if (categoryItems.length > 0) {
+          contentHtml += generateCategoryCard(category, categoryItems);
+        }
+      });
+
+      contentHtml += '</div></div>';
+
+      // Generate individual category sections
+      categories.forEach(category => {
+        const categoryItems = items.filter(item => parseInt(item.category_id) === parseInt(category.id));
+        if (categoryItems.length > 0) {
+          contentHtml += `<div id="category-${category.id}" class="category-section" style="display: none;">`;
+          contentHtml += '<div class="cards-container">';
+          contentHtml += generateCategoryCard(category, categoryItems);
+          contentHtml += '</div></div>';
+        }
+      });
+
+      // Add bakery notice at the end
+      contentHtml += `
+        <div class="bakery-notice">
+          <div class="notice-content">
+            <h3>🥖 LOOKING FOR BAKERY?</h3>
+            <p>CHECK THE BAKERY DISPLAY AT OUR COFFEE CORNER</p>
+          </div>
+        </div>
+      `;
+
+      menuContent.innerHTML = contentHtml;
+    }
+
+    // Generate a category card
+    function generateCategoryCard(category, items) {
+      let html = `
+        <div class="menu-card">
+          <h2 class="card-title">${category.name}</h2>
+          <div class="card-divider"></div>
+          <div class="menu-items">
+      `;
+
+      items.forEach(item => {
+        html += `
+          <div class="menu-item clickable-item" data-item="${item.name}" data-price="${item.price}">
+            ${item.image_url ? `<div class="item-image"><img src="${item.image_url}" alt="${item.name}" loading="lazy"></div>` : '<div class="item-bullet">•</div>'}
+            <div class="item-content">
+              <div class="item-main">
+                <span class="item-name">${item.name}</span>
+                ${item.description ? `<span class="item-description">${item.description}</span>` : ''}
+              </div>
+              <div class="item-price">
+                <span class="price-number">${parseFloat(item.price).toFixed(2)}</span>
+                <span class="price-currency">DT</span>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+
+      html += '</div></div>';
+      return html;
+    }
+
+    // Initialize tab functionality
+    function initializeTabFunctionality() {
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const categorySections = document.querySelectorAll('.category-section');
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+          // Remove active class from all tabs
+          tabBtns.forEach(tab => tab.classList.remove('active'));
+          // Add active class to clicked tab
+          this.classList.add('active');
+
+          // Hide all category sections
+          categorySections.forEach(section => section.style.display = 'none');
+
+          // Show selected category
+          const category = this.dataset.category;
+          const targetSection = document.getElementById(category);
+          if (targetSection) {
+            targetSection.style.display = 'block';
+          }
+        });
+      });
+    }
+
+    // Initialize menu item click handlers
+    function initializeMenuItemHandlers() {
+      const menuItems = document.querySelectorAll('.menu-item');
+      menuItems.forEach(item => {
+        item.addEventListener('click', function() {
+          const itemName = this.getAttribute('data-item');
+          const itemPrice = parseFloat(this.getAttribute('data-price'));
+
+          if (itemName && itemPrice) {
+            addToCart(itemName, itemPrice);
+          }
+        });
+      });
+    }
+
+    // Cart functionality
+    function addToCart(itemName, itemPrice) {
+      // Check if item already exists in cart
+      const existingItem = cart.find(item => item.name === itemName);
+
+      if (existingItem) {
+        existingItem.quantity += 1;
+      } else {
+        cart.push({
+          name: itemName,
+          price: itemPrice,
+          quantity: 1
+        });
+      }
+
+      updateCartDisplay();
+      showAddedToCartFeedback();
+    }
+
+    function removeFromCart(itemName) {
+      cart = cart.filter(item => item.name !== itemName);
+      updateCartDisplay();
+    }
+
+    function updateCartDisplay() {
+      const cartWidget = document.getElementById('cart-widget');
+      const itemCountEl = document.getElementById('item-count');
+      const totalAmountEl = document.getElementById('total-amount');
+
+      if (cart.length === 0) {
+        cartWidget.style.display = 'none';
+        return;
+      }
+
+      // Calculate totals
+      let totalItems = 0;
+      let totalAmount = 0;
+
+      cart.forEach(item => {
+        totalItems += item.quantity;
+        totalAmount += item.price * item.quantity;
+      });
+
+      // Update widget display
+      itemCountEl.textContent = totalItems;
+      totalAmountEl.textContent = totalAmount.toFixed(2);
+      cartWidget.style.display = 'flex';
+    }
+
+    function showAddedToCartFeedback() {
+      // Simple visual feedback for cart widget
+      const cartWidget = document.getElementById('cart-widget');
+      if (cartWidget.style.display !== 'none') {
+        cartWidget.style.transform = 'scale(1.1)';
+        setTimeout(() => {
+          cartWidget.style.transform = 'scale(1)';
+        }, 200);
+      }
+    }
+
+    // Function to show cart details modal
+    function showCartDetails() {
+      if (cart.length === 0) return;
+
+      // Populate order summary
+      const orderSummary = document.getElementById('order-summary');
+      let summaryHTML = '<h4>Your Order</h4>';
+      let total = 0;
+
+      cart.forEach(item => {
+        const itemTotal = item.price * item.quantity;
+        total += itemTotal;
+        summaryHTML += `
+          <div class="order-item">
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #eee;">
+              <div>
+                <div style="font-weight: 500; color: #333;">${item.name}</div>
+                <div style="font-size: 0.9rem; color: #666;">Qty: ${item.quantity} × ${item.price.toFixed(2)} DT</div>
+              </div>
+              <div style="font-weight: 600; color: #234128;">${itemTotal.toFixed(2)} DT</div>
+              <button onclick="removeFromCart('${item.name}'); showCartDetails();" style="background: #dc3545; color: white; border: none; border-radius: 50%; width: 20px; height: 20px; cursor: pointer; font-size: 12px; margin-left: 10px;">&times;</button>
+            </div>
+          </div>
+        `;
+      });
+
+      summaryHTML += `
+        <div class="order-total-section">
+          <div class="total-line" style="text-align: right; font-size: 1.2rem; color: #234128; font-weight: bold; margin-top: 15px; padding-top: 15px; border-top: 2px solid #234128;">Total: ${total.toFixed(2)} DT</div>
+        </div>
+      `;
+
+      orderSummary.innerHTML = summaryHTML;
+      document.getElementById('checkout-modal').style.display = 'flex';
+    }
+
+    // Checkout functionality (called from cart details modal)
+    function showCheckoutForm() {
+      // The checkout form is already shown in showCartDetails()
+      // This function can be used for direct checkout if needed
+      showCartDetails();
+    }
+
+    function closeCheckoutForm() {
+      document.getElementById('checkout-modal').style.display = 'none';
+    }
+
+    async function submitOrder() {
+      const form = document.getElementById('checkout-form');
+      const formData = new FormData(form);
+
+      // Validate required fields
+      const customerName = formData.get('customerName');
+      const tableNumber = formData.get('tableNumber');
+      const paymentMethod = formData.get('paymentMethod');
+
+      if (!customerName || !tableNumber || !paymentMethod) {
+        alert('Please fill in all required fields.');
+        return;
+      }
+
+      // Prepare order data for API (matching the expected format)
+      const orderData = {
+        customer: customerName,
+        table: parseInt(tableNumber),
+        items: cart.map(item => ({
+          name: item.name,
+          quantity: item.quantity,
+          price: item.price
+        })),
+        specialInstructions: formData.get('specialInstructions') || ''
+      };
+
+      try {
+        // Send order to backend API
+        const response = await fetch('api/orders.php', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(orderData)
+        });
+
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+
+        const result = await response.json();
+
+        if (result.success) {
+          // Show success message with the actual order ID from the server
+          document.getElementById('order-id').textContent = result.order_id;
+          document.getElementById('checkout-modal').style.display = 'none';
+          document.getElementById('success-message').style.display = 'block';
+
+          // Clear cart
+          cart = [];
+          updateCartDisplay();
+        } else {
+          throw new Error(result.error || 'Failed to create order');
+        }
+      } catch (error) {
+        console.error('Error submitting order:', error);
+        alert('Failed to submit order. Please try again. Error: ' + error.message);
+      }
+    }
+
+    function startNewOrder() {
+      document.getElementById('success-message').style.display = 'none';
+      document.getElementById('checkout-form').reset();
+    }
+
+    // Save order to localStorage for admin dashboard
+    function saveOrderToStorage(orderData) {
+      try {
+        // Get existing orders from localStorage
+        let existingOrders = JSON.parse(localStorage.getItem('verde_cafe_orders') || '[]');
+
+        // Add new order with status
+        const orderWithStatus = {
+          ...orderData,
+          status: 'pending',
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString()
+        };
+
+        existingOrders.push(orderWithStatus);
+
+        // Save back to localStorage
+        localStorage.setItem('verde_cafe_orders', JSON.stringify(existingOrders));
+
+        console.log('Order saved to localStorage:', orderWithStatus);
+      } catch (error) {
+        console.error('Error saving order to localStorage:', error);
+      }
+    }
+  </script>
+</body>
+</html>

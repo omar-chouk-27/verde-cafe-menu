@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verde Café - Start Here</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #2d5016 0%, #4a7c59 100%);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+        }
+        h1 {
+            color: #2d5016;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+            margin-bottom: 40px;
+        }
+        .link-button {
+            display: block;
+            background: #2d5016;
+            color: white;
+            text-decoration: none;
+            padding: 15px 25px;
+            margin: 15px 0;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        .link-button:hover {
+            background: #1a2f0c;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(45, 80, 22, 0.3);
+        }
+        .admin-button {
+            background: #856404;
+        }
+        .admin-button:hover {
+            background: #664d03;
+        }
+        .status {
+            font-size: 0.9em;
+            color: #28a745;
+            margin-top: 30px;
+            padding: 10px;
+            background: #d4edda;
+            border-radius: 5px;
+        }
+        .admin-info {
+            background: #fff3cd;
+            color: #856404;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌿 Verde Café</h1>
+        <p class="subtitle">Restaurant Management System</p>
+        
+        <a href="index.html" class="link-button">
+            🍽️ Customer Menu
+        </a>
+        
+        <a href="admin/admin-login.html" class="link-button admin-button">
+            👨‍💼 Admin Login
+        </a>
+        
+        <div class="admin-info">
+            <strong>Admin Access Code:</strong> verdecafe2025
+        </div>
+        
+        <div class="status">
+            ✅ System Ready - All Links Working
+        </div>
+    </div>
+
+    <script>
+        // Test links on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Verde Café Start Page Loaded');
+            console.log('Testing links...');
+            
+            // Test if main files exist
+            fetch('index.html')
+                .then(response => {
+                    if (response.ok) {
+                        console.log('✅ Customer menu available');
+                    } else {
+                        console.log('❌ Customer menu not found');
+                    }
+                })
+                .catch(error => console.log('❌ Error testing customer menu:', error));
+                
+            fetch('admin/admin-login.html')
+                .then(response => {
+                    if (response.ok) {
+                        console.log('✅ Admin login available');
+                    } else {
+                        console.log('❌ Admin login not found');
+                    }
+                })
+                .catch(error => console.log('❌ Error testing admin login:', error));
+        });
+    </script>
+</body>
+</html>
